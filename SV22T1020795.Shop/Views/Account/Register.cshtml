@@ -1,0 +1,64 @@
+@model Customer
+@{
+    ViewData["Title"] = "Đăng ký";
+}
+
+<section class="auth-page" aria-label="Đăng ký tài khoản">
+    <div class="container">
+        <div class="auth-card auth-card--wide auth-card--elevated">
+            <div class="auth-card__head text-center">
+                <div class="auth-card__icon"><i class="bi bi-person-plus" aria-hidden="true"></i></div>
+                <h2 class="auth-card__title mb-1">Đăng ký tài khoản</h2>
+                <p class="auth-card__sub text-muted small mb-0">Tạo tài khoản để đặt lịch xem xe và nhận ưu đãi từ NTV CAR.</p>
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger border-0 mt-3">@ViewBag.Error</div>
+            }
+
+            <form method="post" asp-action="Register" class="mt-3">
+                <div class="mb-3">
+                    <label class="form-label">Tên khách hàng <span class="text-danger">*</span></label>
+                    <input type="text" name="CustomerName" class="form-control" value="@Model?.CustomerName" required />
+                    <span class="text-danger small">@Html.ValidationMessage("CustomerName")</span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Tên giao dịch</label>
+                    <input type="text" name="ContactName" class="form-control" value="@Model?.ContactName" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email <span class="text-danger">*</span></label>
+                    <input type="email" name="Email" class="form-control" value="@Model?.Email" required />
+                    <span class="text-danger small">@Html.ValidationMessage("Email")</span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Điện thoại</label>
+                    <input type="text" name="Phone" class="form-control" value="@Model?.Phone" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Địa chỉ</label>
+                    <input type="text" name="Address" class="form-control" value="@Model?.Address" />
+                </div>
+                <div class="row g-2">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Mật khẩu <span class="text-danger">*</span></label>
+                        <input type="password" name="Password" class="form-control" required />
+                        <span class="text-danger small">@Html.ValidationMessage("Password")</span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Xác nhận mật khẩu <span class="text-danger">*</span></label>
+                        <input type="password" name="confirmPassword" class="form-control" required />
+                        <span class="text-danger small">@Html.ValidationMessage("confirmPassword")</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 mt-2 py-2">Đăng ký</button>
+            </form>
+
+            <p class="text-center mt-4 mb-0 small">
+                <span class="text-muted">Đã có tài khoản?</span>
+                <a asp-action="Login" class="auth-card__link">Đăng nhập</a>
+            </p>
+        </div>
+    </div>
+</section>

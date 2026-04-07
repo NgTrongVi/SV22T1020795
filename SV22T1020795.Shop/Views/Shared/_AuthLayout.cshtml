@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewData["Title"] != null ? ViewData["Title"] + " - " : "")NTV CAR</title>
+    <link rel="icon" type="image/svg+xml" href="~/brand/logo-ntv-car.svg" asp-append-version="true" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="auth-shell">
+    <div class="auth-shell__mesh" aria-hidden="true"></div>
+    <div class="auth-shell__main">
+        <a class="auth-shell__brand d-inline-flex align-items-center gap-2 justify-content-center" asp-controller="Home" asp-action="Index" title="Về trang chủ NTV CAR">
+            <img src="~/brand/logo-ntv-car.svg" alt="NTV CAR" width="260" height="40" asp-append-version="true" />
+        </a>
+        @RenderBody()
+        <nav class="auth-shell__footer text-center mt-4" aria-label="Điều hướng">
+            <a asp-controller="Home" asp-action="Index" class="auth-shell__home-link">
+                <i class="bi bi-arrow-left-short" aria-hidden="true"></i> Về trang chủ
+            </a>
+        </nav>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

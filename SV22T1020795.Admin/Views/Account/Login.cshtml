@@ -1,0 +1,96 @@
+@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NTV CAR Admin — Đăng nhập</title>
+    <link rel="icon" type="image/svg+xml" href="~/brand/logo-ntv-car.svg" asp-append-version="true" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/lib/adminlte/css/adminlte.css" />
+    <link rel="stylesheet" href="@Url.Content("~/css/site.css")" asp-append-version="true" />
+</head>
+<body class="login-page login-page--ntv-car">
+    <div class="login-page__mesh" aria-hidden="true"></div>
+    <div class="login-page__glow login-page__glow--1" aria-hidden="true"></div>
+    <div class="login-page__glow login-page__glow--2" aria-hidden="true"></div>
+    <div class="login-page__pattern" aria-hidden="true"></div>
+
+    <div class="login-ntv-split login-ntv-split--balanced">
+        <aside class="login-ntv-panel login-ntv-panel--half">
+            <div class="login-ntv-panel__inner">
+                <div class="login-ntv-banner">
+                    <div class="login-ntv-banner__media">
+                        <img class="login-ntv-banner__img"
+                             src="~/banner/car_banner.png"
+                             asp-append-version="true"
+                             width="800"
+                             height="450"
+                             loading="lazy"
+                             decoding="async"
+                             alt="" />
+                        <span class="login-ntv-banner__vignette" aria-hidden="true"></span>
+                    </div>
+                </div>
+                <div class="login-ntv-panel__text">
+                    <h2 class="login-ntv-panel__title font-serif">NTV CAR</h2>
+                    <p class="login-ntv-panel__lead">Khu vực quản trị showroom — kiểm soát kho xe, đơn hàng và nhân sự trong một giao diện gọn gàng.</p>
+                </div>
+                <ul class="login-ntv-bullets small">
+                    <li><i class="bi bi-shield-lock"></i> Đăng nhập bảo mật</li>
+                    <li><i class="bi bi-speedometer2"></i> Theo dõi đơn &amp; tồn kho</li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="login-ntv-main login-ntv-main--half">
+            <div class="login-thb-card card border-0 shadow-lg">
+                <div class="card-body login-thb-card__body p-4 p-sm-5">
+                    <div class="login-thb-card__head text-center mb-4">
+                        <h1 class="h4 fw-bold text-dark mb-1 px-1">Đăng nhập quản trị</h1>
+                        <p class="login-thb-card__subtitle text-muted small mb-0">Hệ thống NTV CAR</p>
+                    </div>
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger border-0 py-2 small mb-3">
+                            @Html.ValidationSummary(true)
+                        </div>
+                    }
+
+                    <form asp-action="Login" asp-controller="Account" method="post" class="login-thb-form">
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-secondary">Email</label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text login-thb-input-icon"><i class="bi bi-envelope"></i></span>
+                                <input type="email" name="email" class="form-control login-thb-input" placeholder="you@company.com" autocomplete="username" autofocus />
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small fw-semibold text-secondary">Mật khẩu</label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text login-thb-input-icon"><i class="bi bi-lock-fill"></i></span>
+                                <input type="password" name="password" class="form-control login-thb-input" placeholder="••••••••" autocomplete="current-password" />
+                            </div>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-lg login-thb-submit text-white fw-semibold">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>Đăng nhập
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <p class="login-thb-footer text-center small mt-4 mb-0">© @DateTime.Now.Year NTV CAR · Admin</p>
+        </main>
+    </div>
+
+    <script src="~/lib/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

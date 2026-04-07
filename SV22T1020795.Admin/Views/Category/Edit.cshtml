@@ -1,0 +1,106 @@
+@model SV22T1020795.Models.Catalog.Category
+@{
+    var isCreate = Model.CategoryID == 0;
+    var hasPhoto = !string.IsNullOrWhiteSpace(Model.Photo);
+    ViewData["Title"] = isCreate ? "Thêm loại hàng" : "Cập nhật loại hàng";
+}
+
+@section PageToolBar {
+    <button type="submit" form="formEdit" class="btn btn-primary">
+        <i class="bi bi-save"></i>
+        Lưu dữ liệu
+    </button>
+    <a href="~/Category" class="btn btn-secondary ms-1">
+        <i class="bi bi-arrow-left"></i>
+        Quay lại
+    </a>
+}
+
+<div class="row justify-content-center">
+    <div class="col-12">
+        <div class="card card-primary card-outline">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-tags me-2"></i>
+                    @(isCreate ? "Thêm mới loại hàng" : "Cập nhật loại hàng")
+                </h5>
+            </div>
+
+            <div class="card-body">
+                <form id="formEdit" method="post"
+                      asp-action="@(isCreate ? "Create" : "Edit")"
+                      enctype="multipart/form-data">
+                    <input type="hidden" asp-for="CategoryID" />
+                    <input type="hidden" asp-for="Photo" />
+
+                    <div class="mb-3">
+                        <label asp-for="CategoryName" class="form-label">Tên loại hàng <span class="text-danger">*</span></label>
+                        <input asp-for="CategoryName" class="form-control" placeholder="Nhập tên loại hàng" autofocus />
+                        <span asp-validation-for="CategoryName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label">Mô tả</label>
+                        <textarea asp-for="Description" class="form-control" rows="4" placeholder="Nhập mô tả loại hàng"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Ảnh loại hàng</label>
+                        <div id="categoryPhotoPreviewWrap"
+                             class="mb-2 @(hasPhoto ? "" : "d-none")"
+                             data-server-src="@(hasPhoto ? Url.Content("~/anh/categories/" + Model.Photo) : "")">
+                            <img id="categoryPhotoPreview"
+                                 src="@(hasPhoto ? Url.Content("~/anh/categories/" + Model.Photo) : "")"
+                                 class="img-thumbnail"
+                                 style="max-height: 120px; object-fit: cover;"
+                                 alt="Xem trước ảnh loại hàng" />
+                        </div>
+                        <input type="file" id="uploadPhotoInput" name="uploadPhoto" class="form-control" accept="image/*" />
+                        <div class="form-text">Chọn ảnh mới để thay đổi (để trống nếu giữ ảnh hiện tại khi sửa). Ảnh chọn sẽ hiển thị ngay bên trên.</div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const wrap = document.getElementById('categoryPhotoPreviewWrap');
+            const img = document.getElementById('categoryPhotoPreview');
+            const input = document.getElementById('uploadPhotoInput');
+            if (!wrap || !img || !input) return;
+
+            const serverSrc = wrap.dataset.serverSrc || '';
+            let objectUrl = null;
+
+            function revokePreviewUrl() {
+                if (objectUrl) {
+                    URL.revokeObjectURL(objectUrl);
+                    objectUrl = null;
+                }
+            }
+
+            input.addEventListener('change', function () {
+                revokePreviewUrl();
+                const file = this.files && this.files[0];
+                if (!file) {
+                    if (serverSrc) {
+                        img.src = serverSrc;
+                        wrap.classList.remove('d-none');
+                    } else {
+                        wrap.classList.add('d-none');
+                    }
+                    return;
+                }
+                if (!file.type || !file.type.startsWith('image/')) {
+                    return;
+                }
+                objectUrl = URL.createObjectURL(file);
+                img.src = objectUrl;
+                wrap.classList.remove('d-none');
+            });
+        })();
+    </script>
+}
